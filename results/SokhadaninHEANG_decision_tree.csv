@@ -1,2 +1,0 @@
-Model,Best_Parameters,Train_F1,CV_F1,Test_F1,Accuracy,Precision,Recall,Training_Time_sec
-Decision Tree,"{'class_weight': None, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 20, 'min_samples_split': 50}",0.6992,0.6441,0.6322,0.8951,0.7006,0.5759,0.0453
