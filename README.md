@@ -62,7 +62,7 @@ Each member is responsible for implementing an individual machine learning model
 | Member 2 | To be added | In progress |
 | Member 3 | To be added | In progress |
 | Member 4 | To be added | In progress |
-| Member 5 | To be added | In progress |
+| Member 5 | Decision Tree |In progress|
 
 ### 4.1 Support Vector Machine (SVM)
 
@@ -140,7 +140,7 @@ Machine-learning-project/
 ├── notebooks/
 │   ├── 01_eda_preprocessing.ipynb
 │   ├── 02_nuphea_svm.ipynb
-│   └── Other members' notebooks
+│   └── 06_Sokhadanin_HEANG_decision_tree.ipynb
 │
 ├── models/
 │   ├── best_svm_model.joblib
@@ -213,7 +213,7 @@ Saved model files are available in the `models/` folder.
 | Member 2 | To be added |
 | Member 3 | To be added |
 | Sray Lihor | Gradient Boosting Implementation, Data Cleaning, Feature Engineering, Preprocessing |
-| Member 5 | To be added |
+| Heang Sokhadanin | Decision Tree Implementation, Train and Test split, preprocessing |
 
 Each member is responsible for developing, testing, and documenting their assigned machine learning model.
 
