@@ -212,7 +212,7 @@ Saved model files are available in the `models/` folder.
 | Thong Nuphea | Group Leader, SVM Implementation, Hyperparameter Tuning, Model Evaluation |
 | Member 2 | To be added |
 | Member 3 | To be added |
-| Member 4 | To be added |
+| Sray Lihor | Gradient Boosting Implementation, Data Cleaning, Feature Engineering, Preprocessing |
 | Member 5 | To be added |
 
 Each member is responsible for developing, testing, and documenting their assigned machine learning model.
