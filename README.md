@@ -124,7 +124,7 @@ The main evaluation metrics include:
 | Model 2 | Pending | Pending | Pending | Pending |
 | Model 3 | Pending | Pending | Pending | Pending |
 | Model 4 | Pending | Pending | Pending | Pending |
-| Model 5 | Pending | Pending | Pending | Pending |
+| Decision Tree | 0.8968 | 0.6641 | 0.6885 | 0.6761 |
 
 Additional results will be updated as each member completes their model.
 
