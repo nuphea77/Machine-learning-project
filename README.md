@@ -383,6 +383,44 @@ print("Prediction:", "Purchase" if prediction == 1 else "No Purchase")
 For the selected Decision Tree (depth 2, balanced class weight), the expected scores are approximately 0.8751 accuracy, 0.6703 F1, and 0.8784 ROC-AUC.
 
 Joblib stores a trained model for reuse without retraining. The saved Decision Tree expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
+8.3 For Gradient Boosting:
+
+`notebooks/04_SRAY_Lihor_gradient_boosting.ipynb`
+
+The Gradient Boosting notebook loads the shared processed train and test data directly from GitHub.
+Run the shared preprocessing notebook first if the processed files or baseline results need to be regenerated. Run the individual model notebook in order to reproduce the baseline comparison, hyperparameter tuning, training, and evaluation.
+
+**Note:** The Gradient Boosting grid search involves 160 cross-validation fits (32 combinations × 5 folds) and takes about 15 minutes. The final model trains in about 11 seconds.
+
+### Load and test a saved Gradient Boosting model without retraining
+
+Run from the repository root after the `SRAY_Lihor_gradient_boosting_model.joblib` file is saved and uploaded.
+
+```python
+import joblib
+import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+
+model = joblib.load("models/SRAY_Lihor_gradient_boosting_model.joblib")
+
+X_test = pd.read_csv("data/processed/X_test.csv")
+y_test = pd.read_csv("data/processed/y_test.csv")["Revenue"].astype(int)
+
+predictions = model.predict(X_test)
+scores = model.predict_proba(X_test)[:, 1]
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("F1 score:", f1_score(y_test, predictions))
+print("ROC-AUC:", roc_auc_score(y_test, scores))
+
+# Predict one customer from the shared test dataset
+prediction = model.predict(X_test.iloc[[0]])[0]
+print("Prediction:", "Purchase" if prediction == 1 else "No Purchase")
+```
+
+For the selected Gradient Boosting model (300 trees, learning rate 0.05, depth 4, balanced sample weights), the expected scores are approximately 0.8742 accuracy, 0.6667 F1, and 0.9300 ROC-AUC.
+
+Joblib stores a trained model for reuse without retraining. The saved Gradient Boosting model expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
 ## 9. Team Members and Contributions
 
 | Member | Responsibilities |
