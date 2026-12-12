@@ -1,0 +1,2 @@
+Model,Best_Parameters,Train_F1,CV_F1,Test_F1,Accuracy,Precision,Recall,ROC_AUC,Training_Time_sec
+RBF SVM (C = 200),"{'svm__kernel': 'rbf', 'svm__C': 200, 'svm__gamma': 0.001, 'svm__class_weight': 'balanced'}",0.6744918408245062,0.6617936955441736,0.6516347237880497,0.8734125358459648,0.5722772277227722,0.756544502617801,0.9031248331294863,5.694857386999502
