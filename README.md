@@ -175,7 +175,7 @@ All models are intended to be evaluated on the same held-out test dataset using 
 | Tuned RBF SVM (C = 200) | 0.8734 | 0.5723 | 0.7565 | 0.6516 | 0.9031 |
 | Tuned Logistic Regression* | 0.8767 | 0.5815 | 0.7565 | 0.6576 | Pending |
 | Random Forest | Pending | Pending | Pending | Pending | Pending |
-| Gradient Boosting | Pending | Pending | Pending | Pending | Pending |
+| Gradient Boosting | 0.8742 | 0.5696 | 0.8037 | 0.6667 | 0.93 |
 | Decision Tree | 0.8751 | 0.5709 | 0.8115 | 0.6703 | 0.8784 |
 
 *Logistic Regression and Decision Tree results are from earlier project records and should be confirmed against the members' final results files before the final comparison. The baseline and SVM values above are from the latest supplied SVM notebook.*
