@@ -118,6 +118,49 @@ The tuned SVM improved test F1 by 0.1201 (12.01 percentage points) over the shar
 
 The SVM's training and test F1 scores are relatively close, although the cross-validation preprocessing limitation noted above should be considered when interpreting generalization.
 
+### 4.3 Decision Tree
+
+The Decision Tree model was trained on the shared processed train and test files. Hyperparameter tuning was performed using GridSearchCV with 5-fold Stratified Cross-Validation, and the best setting was chosen by F1-score.
+
+The following hyperparameters were searched:
+
+| Hyperparameter | Values searched |
+|---|---|
+| max_depth | 2, 3, 4, 5, 6, 8, 10, None |
+| min_samples_split | 2, 10, 20, 50 |
+| min_samples_leaf | 1, 5, 10, 20 |
+| criterion | gini, entropy |
+| class_weight | None, balanced |
+
+A total of 512 hyperparameter combinations were evaluated through 2,560 cross-validation fits.
+
+A Decision Tree does not need feature scaling, so the shared processed data was used as it is.
+
+**Best Model: Decision Tree (depth 2)**
+
+Best hyperparameters:
+
+| Hyperparameter | Value |
+|---|---|
+| Criterion | gini |
+| Max Depth | 2 |
+| Min Samples Leaf | 1 |
+| Min Samples Split | 2 |
+| Class Weight | balanced |
+
+**Decision Tree Performance**
+
+| Metric | Score |
+|---|---|
+| Train F1 | 0.6616 |
+| Cross-Validation F1 | 0.6606 |
+| Test Accuracy | 87.51% |
+| Test Precision | 57.09% |
+| Test Recall | 81.15% |
+| Test F1 Score | 0.6703 |
+| Test ROC-AUC | 0.8784 |
+| Training Time | 0.03 seconds |
+
 ### 4.3 Other Machine Learning Models
 
 Each member will finalize their algorithm description, selected hyperparameters, evaluation metrics, and saved model. The final group comparison will use the latest verified results from all five members.
@@ -133,7 +176,7 @@ All models are intended to be evaluated on the same held-out test dataset using 
 | Tuned Logistic Regression* | 0.8767 | 0.5815 | 0.7565 | 0.6576 | Pending |
 | Random Forest | Pending | Pending | Pending | Pending | Pending |
 | Gradient Boosting | Pending | Pending | Pending | Pending | Pending |
-| Decision Tree* | 0.8968 | 0.6641 | 0.6885 | 0.6761 | Pending |
+| Decision Tree | 0.8751 | 0.5709 | 0.8115 | 0.6703 | 0.8784 |
 
 *Logistic Regression and Decision Tree results are from earlier project records and should be confirmed against the members' final results files before the final comparison. The baseline and SVM values above are from the latest supplied SVM notebook.*
 
@@ -158,13 +201,13 @@ Machine-learning-project/
 ├── notebooks/
 │   ├── 01_eda_preprocessing.ipynb
 │   ├── 02_nuphea_svm.ipynb
-│   └── 06_Sokhadanin_HEANG_decision_tree.ipynb
+│   └── 06_SokhadaninHEANG_decision_tree.ipynb
 │
 ├── models/
 │   ├── nuphea_svm.joblib
 │   ├── best_random_forest_model.joblib
 │   └── soujin_logistic_regression.joblib
-│
+│   └── SokhadaninHEANG_decision_tree.joblib
 ├── app/
 │
 ├── results/
@@ -212,11 +255,11 @@ Open:
 
 This notebook contains the shared data cleaning, exploration, preprocessing, and baseline evaluation.
 
-### Individual Models
+### 8. Individual Models
 
 Open the notebook corresponding to the machine learning algorithm.
 
-For SVM:
+8.1 For SVM:
 
 `notebooks/02_nuphea_svm.ipynb`
 
@@ -256,6 +299,44 @@ For the selected RBF SVM, the expected scores are approximately 0.8734 accuracy,
 
 Joblib stores a trained model for reuse without retraining. The saved SVM pipeline expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
 
+8.2 For Decision Tree:
+
+`notebooks/06_SokhadaninHEANG_decision_tree.ipynb`
+
+The Decision Tree notebook loads the shared processed train and test data directly from GitHub.
+Run the shared preprocessing notebook first if the processed files or baseline results need to be regenerated. Run the individual model notebook in order to reproduce the baseline comparison, hyperparameter tuning, training, and evaluation.
+
+**Note:** The Decision Tree grid search involves 2,560 cross-validation fits and takes a few minutes. The final tree trains in less than 0.1 second.
+
+### Load and test a saved Decision Tree without retraining
+
+Run from the repository root after the `SokhadaninHEANG_decision_tree.joblib` file is saved and uploaded.
+
+```python
+import joblib
+import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+
+model = joblib.load("models/SokhadaninHEANG_decision_tree.joblib")
+
+X_test = pd.read_csv("data/processed/X_test.csv")
+y_test = pd.read_csv("data/processed/y_test.csv")["Revenue"].astype(int)
+
+predictions = model.predict(X_test)
+scores = model.predict_proba(X_test)[:, 1]
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("F1 score:", f1_score(y_test, predictions))
+print("ROC-AUC:", roc_auc_score(y_test, scores))
+
+# Predict one customer from the shared test dataset
+prediction = model.predict(X_test.iloc[[0]])[0]
+print("Prediction:", "Purchase" if prediction == 1 else "No Purchase")
+```
+
+For the selected Decision Tree (depth 2, balanced class weight), the expected scores are approximately 0.8751 accuracy, 0.6703 F1, and 0.8784 ROC-AUC.
+
+Joblib stores a trained model for reuse without retraining. The saved Decision Tree expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
 ## 9. Team Members and Contributions
 
 | Member | Responsibilities |
