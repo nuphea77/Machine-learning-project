@@ -62,7 +62,7 @@ Each member is responsible for implementing an individual machine learning model
 | Member 2 | To be added | In progress |
 | Member 3 | To be added | In progress |
 | Member 4 | To be added | In progress |
-| Member 5 | Decision Tree |In progress|
+| HEANG Sokhadanin | Decision Tree |In progress|
 
 ### 4.1 Support Vector Machine (SVM)
 
