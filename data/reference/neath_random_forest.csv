@@ -1,0 +1,2 @@
+Model,Best_Parameters,Train_F1,CV_F1,Test_F1,Accuracy,Precision,Recall,ROC_AUC,Training_Time_sec
+Random Forest,"{'max_depth': 20, 'max_features': 'sqrt', 'min_samples_leaf': 4, 'min_samples_split': 10, 'n_estimators': 300}",0.8419811320754716,0.691869061666523,0.6829268292682927,0.8934862761163458,0.639269406392694,0.7329842931937173,0.9249737457058653,4.878228090999983
