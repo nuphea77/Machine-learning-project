@@ -53,49 +53,6 @@ All group members use the same dataset and train-test split to ensure consistent
 The SVM uses balanced class weights to address class imbalance without oversampling or undersampling. Each member documents the imbalance-handling strategy used by their own model.
 
 All models use the same shared 36-feature dataset. For the current SVM experiment, encoding and scaling are performed in the shared preprocessing stage, not inside each cross-validation fold. This is a limitation of the current cross-validation estimates; fitting preprocessing separately inside each training fold would reduce the risk of leakage between folds.
-## 4.Gradient Boosting
-
-The search evaluated 32 hyperparameter combinations (160 cross-validation fits) using GridSearchCV with 5-fold stratified cross-validation and F1 scoring. Because the Purchase class is rare, balanced sample weights were used when training. The weights were computed inside each fold, and the validation folds were scored without weights.
-
-Hyperparameter value	| Best mean CV F1
-learning_rate = 0.05	| 0.6713
-learning_rate = 0.10	| 0.6711
-max_depth = 3	| 0.6673
-max_depth = 4	| 0.6713
-n_estimators = 200	| 0.6704
-n_estimators = 300	| 0.6713
-
-Selected Gradient Boosting model
-
-Hyperparameter	| Value
-n_estimators	| 300
-learning_rate	| 0.05
-max_depth	| 4
-subsample	| 0.8
-min_samples_leaf	| 5
-Imbalance handling	balanced sample weights
-CV folds	5 (stratified, shuffled)
-CV random state	42
-Scoring	f1
-
-Gradient Boosting performance
-
-Metric	Score
-Training F1	0.7659
-Cross-validation F1	0.6713
-Test accuracy	0.8742
-Test precision	0.5696
-Test recall	0.8037
-Test F1	0.6667
-Test ROC-AUC	0.9300
-Train–test F1 gap	0.0993
-Training time (final fit only)	10.9 seconds
-
-The tuned Gradient Boosting model improved test F1 by 0.1352 (13.52 percentage points) over the shared baseline (0.5315). It achieved much higher recall (0.8037 vs 0.4084) and ROC-AUC (0.9300 vs 0.8913), but lower accuracy and precision. This trade-off matters for identifying potential purchasing customers, because the model misses fewer real buyers.
-
-The cross-validation F1 (0.6713) and test F1 (0.6667) are very close. The train–test gap of 0.0993 is moderate: the model overfits a little, but it still works well on new data. As with the SVM, the shared preprocessing was fitted on the full training set before cross-validation, so this limitation should be considered when interpreting generalization.
-
-The best values are at the edge of the grid (n_estimators = 300, max_depth = 4, min_samples_leaf = 5). With more time, a wider grid could be tested.
 
 ## 4. Machine Learning Models
 
@@ -203,6 +160,49 @@ Best hyperparameters:
 | Test F1 Score | 0.6703 |
 | Test ROC-AUC | 0.8784 |
 | Training Time | 0.03 seconds |
+### 4.3  4.Gradient Boosting
+
+The search evaluated 32 hyperparameter combinations (160 cross-validation fits) using GridSearchCV with 5-fold stratified cross-validation and F1 scoring. Because the Purchase class is rare, balanced sample weights were used when training. The weights were computed inside each fold, and the validation folds were scored without weights.
+
+Hyperparameter value	| Best mean CV F1
+learning_rate = 0.05	| 0.6713
+learning_rate = 0.10	| 0.6711
+max_depth = 3	| 0.6673
+max_depth = 4	| 0.6713
+n_estimators = 200	| 0.6704
+n_estimators = 300	| 0.6713
+
+Selected Gradient Boosting model
+
+Hyperparameter	| Value
+n_estimators	| 300
+learning_rate	| 0.05
+max_depth	| 4
+subsample	| 0.8
+min_samples_leaf	| 5
+Imbalance handling	balanced sample weights
+CV folds	5 (stratified, shuffled)
+CV random state	42
+Scoring	f1
+
+Gradient Boosting performance
+
+Metric	Score
+Training F1	0.7659
+Cross-validation F1	0.6713
+Test accuracy	0.8742
+Test precision	0.5696
+Test recall	0.8037
+Test F1	0.6667
+Test ROC-AUC	0.9300
+Train–test F1 gap	0.0993
+Training time (final fit only)	10.9 seconds
+
+The tuned Gradient Boosting model improved test F1 by 0.1352 (13.52 percentage points) over the shared baseline (0.5315). It achieved much higher recall (0.8037 vs 0.4084) and ROC-AUC (0.9300 vs 0.8913), but lower accuracy and precision. This trade-off matters for identifying potential purchasing customers, because the model misses fewer real buyers.
+
+The cross-validation F1 (0.6713) and test F1 (0.6667) are very close. The train–test gap of 0.0993 is moderate: the model overfits a little, but it still works well on new data. As with the SVM, the shared preprocessing was fitted on the full training set before cross-validation, so this limitation should be considered when interpreting generalization.
+
+The best values are at the edge of the grid (n_estimators = 300, max_depth = 4, min_samples_leaf = 5). With more time, a wider grid could be tested.
 
 ### 4.3 Other Machine Learning Models
 
