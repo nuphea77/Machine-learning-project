@@ -101,7 +101,49 @@ Best hyperparameters:
 | Test Recall | 76.96% |
 | Test F1 Score | 0.6644 |
 
-### 4.2 Other Machine Learning Models
+## 4.2 Decision Tree
+
+The Decision Tree model was trained on the shared processed train and test files. Hyperparameter tuning was performed using GridSearchCV with 5-fold Stratified Cross-Validation, and the best setting was chosen by F1-score.
+
+The following hyperparameters were searched:
+
+| Hyperparameter | Values searched |
+|---|---|
+| max_depth | 2, 3, 4, 5, 6, 8, 10, None |
+| min_samples_split | 2, 10, 20, 50 |
+| min_samples_leaf | 1, 5, 10, 20 |
+| criterion | gini, entropy |
+| class_weight | None, balanced |
+
+A total of 512 hyperparameter combinations were evaluated through 2,560 cross-validation fits.
+
+A Decision Tree does not need feature scaling, so the shared processed data was used as it is.
+
+**Best Model: Decision Tree (depth 2)**
+
+Best hyperparameters:
+
+| Hyperparameter | Value |
+|---|---|
+| Criterion | gini |
+| Max Depth | 2 |
+| Min Samples Leaf | 1 |
+| Min Samples Split | 2 |
+| Class Weight | balanced |
+
+**Decision Tree Performance**
+
+| Metric | Score |
+|---|---|
+| Train F1 | 0.6616 |
+| Cross-Validation F1 | 0.6606 |
+| Test Accuracy | 87.51 |
+| Test Precision | 57.09 |
+| Test Recall | 81.15 |
+| Test F1 Score | 0.6703 |
+| Test ROC-AUC | 0.8784 |
+| Training Time | 0.03 seconds |
+### 4.3 Other Machine Learning Models
 
 Other group members will add descriptions of their algorithms, preprocessing requirements, hyperparameter tuning methods, and evaluation results after completing their individual experiments.
 
@@ -124,7 +166,7 @@ The main evaluation metrics include:
 | Model 2 | Pending | Pending | Pending | Pending |
 | Model 3 | Pending | Pending | Pending | Pending |
 | Model 4 | Pending | Pending | Pending | Pending |
-| Decision Tree | 0.8968 | 0.6641 | 0.6885 | 0.6761 |
+| Decision Tree | 0.8751 | 0.5709 | 0.8115 | 0.6703 |
 
 Additional results will be updated as each member completes their model.
 
@@ -144,7 +186,7 @@ Machine-learning-project/
 │
 ├── models/
 │   ├── best_svm_model.joblib
-│   └── Other trained models
+│   └── SokhadaninHEANG_decision_tree.joblib
 │
 ├── results/
 │
