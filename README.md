@@ -383,6 +383,7 @@ print("Prediction:", "Purchase" if prediction == 1 else "No Purchase")
 For the selected Decision Tree (depth 2, balanced class weight), the expected scores are approximately 0.8751 accuracy, 0.6703 F1, and 0.8784 ROC-AUC.
 
 Joblib stores a trained model for reuse without retraining. The saved Decision Tree expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
+
 8.3 For Gradient Boosting:
 
 `notebooks/04_SRAY_Lihor_gradient_boosting.ipynb`
