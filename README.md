@@ -204,7 +204,7 @@ The five tuned algorithms use 5-fold stratified cross-validation with shuffling,
 
 An untuned Logistic Regression (`max_iter=1000`, `random_state=42`) provides the reference point for every member. It achieves test accuracy of 0.8873, but recall of only 0.4084 and test F1 of 0.5315. This demonstrates why the group prioritizes F1 over accuracy alone.
 
-Results: [`baseline_metrics.csv`](data/reference/baseline_metrics.csv).
+Results: [`baseline_metrics.csv`](results/baseline_metrics.csv).
 
 ### 5.2 Support Vector Machine (SVM) — Thong Nuphea
 
@@ -223,7 +223,7 @@ The initial grid tested 36 parameter combinations (180 CV fits), followed by an 
 
 The tuned SVM improves test F1 by 0.1201 over the baseline, with much higher recall and a relatively small train–CV F1 gap (0.0127).
 
-[Notebook](notebooks/02_nuphea_svm.ipynb) · [Results CSV](data/reference/nuphea_svm_metrics.csv) · [Saved model](models/nuphea_svm.joblib)
+[Notebook](notebooks/02_nuphea_svm.ipynb) · [Results CSV](results/nuphea_svm_metrics.csv) · [Saved model](models/nuphea_svm.joblib)
 
 ### 5.3 Logistic Regression — Taing Soujin
 
@@ -235,7 +235,7 @@ The grid tested 20 combinations (100 CV fits) of regularization strength, penalt
 
 The tuned model increases recall from 0.4084 to 0.7565 and test F1 from 0.5315 to 0.6576. The L1 penalty retains 9 of the 36 features; PageValues is the strongest positive feature and ExitRates the strongest negative feature in the reported coefficient analysis. The reported train, CV and test F1 scores are close.
 
-[Notebook](notebooks/03_soujin_logistic_regression.ipynb) · [Results CSV](data/reference/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
+[Notebook](notebooks/03_soujin_logistic_regression.ipynb) · [Results CSV](results/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
 
 ### 5.4 Decision Tree — Heang Sokhadanin
 
@@ -247,7 +247,7 @@ The grid tested 512 combinations (2,560 CV fits) across depth, split and leaf si
 
 Decision Tree achieves the highest test recall (0.8115) among the five tuned models, although its precision and ROC-AUC are lower than Random Forest's. Its train and CV F1 are nearly identical.
 
-[Notebook](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) · [Results CSV](data/reference/SokhadaninHEANG_decision_tree.csv) · [Saved model](models/SokhadaninHEANG_decision_tree.joblib)
+[Notebook](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) · [Results CSV](results/SokhadaninHEANG_decision_tree.csv) · [Saved model](models/SokhadaninHEANG_decision_tree.joblib)
 
 ### 5.5 Gradient Boosting — Sray Lihor
 
@@ -259,7 +259,7 @@ The grid tested 32 combinations (160 CV fits). Balanced sample weights were comp
 
 Gradient Boosting achieves the highest ROC-AUC (0.9300) and strong recall (0.8037). Its train–CV F1 gap of 0.0946 suggests some overfitting.
 
-[Notebook](notebooks/04_SRAY_Lihor_gradient_boosting%20.ipynb) · [Results CSV](data/reference/SRAY_Lihor_gradient_boosting%20.csv) · [Saved model](models/SRAY_Lihor_gradient_boosting_model.joblib)
+[Notebook](notebooks/04_SRAY_Lihor_gradient_boosting%20.ipynb) · [Results CSV](results/SRAY_Lihor_gradient_boosting%20.csv) · [Saved model](models/SRAY_Lihor_gradient_boosting_model.joblib)
 
 ### 5.6 Random Forest — Po Chanmonyneath (recommended)
 
@@ -279,11 +279,11 @@ The grid tested 48 combinations (240 CV fits) across tree count, depth, split si
 
 Random Forest achieves the highest observed CV F1, test F1 and accuracy. Its relatively high training F1 also reveals a generalization gap that should be acknowledged.
 
-[Notebook](notebooks/05_NEATH_random_forest.ipynb) · [Results CSV](data/reference/neath_random_forest.csv) · [Saved model](models/neath_random_forest.joblib)
+[Notebook](notebooks/05_NEATH_random_forest.ipynb) · [Results CSV](results/neath_random_forest.csv) · [Saved model](models/neath_random_forest.joblib)
 
 ## 6. Results and model selection
 
-The following results are taken from the shared evaluation CSVs. All models are compared on the same held-out test dataset. See [`07_model_comparison.ipynb`](notebooks/07_model_comparison.ipynb) for the consolidated table, F1 comparison, accuracy/precision/recall heatmap, combined ROC curves, AUC comparison, generalization-gap analysis and final-fit timing comparison.
+The following results are loaded from the six evaluation CSV files in the [`results/`](results/) directory (the shared baseline and all five tuned models). All models are compared on the same held-out test dataset. See [`07_model_comparison.ipynb`](notebooks/07_model_comparison.ipynb) for the consolidated table, F1 comparison, accuracy/precision/recall heatmap, combined ROC curves, AUC comparison, generalization-gap analysis and final-fit timing comparison.
 
 | Model | Train F1 | CV F1 | Test F1 | Accuracy | Precision | Recall | ROC-AUC | Final fit (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -359,7 +359,7 @@ The notebooks were developed in Google Colab. Open them in the order below. Run 
 | [07 — Model comparison](notebooks/07_model_comparison.ipynb) | Consolidated metrics, charts including combined ROC curves, and model recommendation |
 | [08 — Gradio deployment demo](notebooks/08_gradio_deployment_demo.ipynb) | Pipeline reconstruction, compatibility checks, saved pipeline and notebook-based Gradio demonstration |
 
-The shared dependency versions are listed in `requirements.txt`. Some notebook cells are specific to Colab and may require adaptation for local Jupyter execution. Full hyperparameter searches can take several minutes or longer. The standalone `app/app.py` is the reference implementation for the live demo; its current UI includes improvements beyond the notebook-based prototype.
+The shared dependency versions are listed in `requirements.txt`. Some notebook cells are specific to Colab and may require adaptation for local Jupyter execution. Full hyperparameter searches can take several minutes or longer. The standalone `app/app.py` is the reference implementation for the live demo. Notebook 08 includes the updated interface, application testing and standalone deployment steps.
 
 ### Evaluate a saved individual model without retraining
 
@@ -435,9 +435,15 @@ Machine-learning-project/
 ├── assets/
 │   └── cartsense-demo.png
 └── results/
+    ├── baseline_metrics.csv
+    ├── nuphea_svm_metrics.csv
+    ├── soujin_logistic_regression .csv
+    ├── neath_random_forest.csv
+    ├── SRAY_Lihor_gradient_boosting .csv
+    └── SokhadaninHEANG_decision_tree.csv
 ```
 
-The five individual result CSVs and shared baseline are currently stored in `data/reference/`, the directory read by Notebook 07. The separate `results/` directory is reserved for submission; any relocation of the CSVs requires corresponding updates to notebook paths. The presentation PDF will be submitted in `slides/`. Placeholder `.gitkeep` files are omitted from the diagram.
+The `results/` directory contains the shared baseline and all five individual model evaluation CSVs used by Notebook 07. The original CSVs are retained in `data/reference/` for compatibility with the individual notebooks. If evaluation results are regenerated, keep the copies in `results/` synchronized before running Notebook 07. The presentation PDF will be submitted in `slides/`. Placeholder `.gitkeep` files are omitted from the diagram.
 
 ## 10. Team members and contributions
 
