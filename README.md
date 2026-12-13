@@ -168,7 +168,7 @@ The target is imbalanced: approximately 84% of sessions do not end in a purchase
 
 The exploratory analysis examines class distribution, purchase patterns by visitor type and month, and other customer-session relationships. The observed variation in purchase rates suggests that engagement and campaign timing are worth investigating; these historical relationships do not establish causation.
 
-See [`01_eda_preprocessing.ipynb`](notebooks/01_eda_preprocessing.ipynb) for the dataset exploration, charts and shared baseline.
+See [`01_eda_preprocessing1.ipynb`](notebooks/01_eda_preprocessing1.ipynb) for the dataset exploration, charts and shared baseline.
 
 ## 4. Project pipeline and preprocessing
 
@@ -235,7 +235,7 @@ The grid tested 20 combinations (100 CV fits) of regularization strength, penalt
 
 The tuned model increases recall from 0.4084 to 0.7565 and test F1 from 0.5315 to 0.6576. The L1 penalty retains 9 of the 36 features; PageValues is the strongest positive feature and ExitRates the strongest negative feature in the reported coefficient analysis. The reported train, CV and test F1 scores are close.
 
-[Notebook](notebooks/03_soujin_logistic_regression.ipynb) · [Results CSV](results/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
+[Notebook](notebooks/03_soujin_logistic_regression%20.ipynb) · [Results CSV](results/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
 
 ### 5.4 Decision Tree — Heang Sokhadanin
 
@@ -259,7 +259,7 @@ The grid tested 32 combinations (160 CV fits). Balanced sample weights were comp
 
 Gradient Boosting achieves the highest ROC-AUC (0.9300) and strong recall (0.8037). Its train–CV F1 gap of 0.0946 suggests some overfitting.
 
-[Notebook](notebooks/04_SRAY_Lihor_gradient_boosting%20.ipynb) · [Results CSV](results/SRAY_Lihor_gradient_boosting%20.csv) · [Saved model](models/SRAY_Lihor_gradient_boosting_model.joblib)
+[Notebook](notebooks/04_SRAY_Lihor_gradient_boosting.ipynb) · [Results CSV](results/SRAY_Lihor_gradient_boosting%20.csv) · [Saved model](models/SRAY_Lihor_gradient_boosting_model.joblib)
 
 ### 5.6 Random Forest — Po Chanmonyneath (recommended)
 
@@ -290,11 +290,11 @@ The following results are loaded from the six evaluation CSV files in the [`resu
 | Logistic Regression baseline | 0.5033 | — | 0.5315 | 0.8873 | 0.7610 | 0.4084 | 0.8913 | — |
 | SVM (RBF) | 0.6745 | 0.6618 | 0.6516 | 0.8734 | 0.5723 | 0.7565 | 0.9031 | 5.6949 |
 | Logistic Regression (tuned) | 0.6550 | 0.6532 | 0.6576 | 0.8767 | 0.5815 | 0.7565 | 0.9010 | 0.0450 |
-| Decision Tree | 0.6616 | 0.6606 | 0.6703 | 0.8751 | 0.5709 | **0.8115** | 0.8784 | 0.0415 |
-| **Random Forest** | 0.8420 | **0.6919** | **0.6829** | **0.8935** | **0.6393** | 0.7330 | 0.9250 | 4.8782 |
+| Decision Tree | 0.6616 | 0.6606 | 0.6703 | 0.8751 | 0.5709 | **0.8115** | 0.8784 | 0.0338 |
+| **Random Forest** | 0.8420 | **0.6919** | **0.6829** | **0.8935** | **0.6393** | 0.7330 | 0.9250 | 4.0161 |
 | Gradient Boosting | 0.7659 | 0.6713 | 0.6667 | 0.8742 | 0.5696 | 0.8037 | **0.9300** | 10.9333 |
 
-Bold performance values indicate the best scores among the five tuned models. The baseline has the highest precision overall, but low recall. A dash represents an unrecorded metric, not zero. Training times measure the final `.fit()` only, excluding hyperparameter search; individual runtime environments may differ.
+Bold performance values indicate the best scores among the five tuned models. The baseline has the highest precision overall, but low recall. A dash represents an unrecorded metric, not zero. Training times measure the final `.fit()` only, excluding hyperparameter search; individual runtime environments may differ. The table uses the measurements recorded in the current results CSVs, not necessarily the time from a later notebook rerun. For example, a later SVM run recorded 5.8534 seconds while its archived CSV records 5.6949 seconds; predictive metrics are unchanged. These timings are indicative and not a controlled benchmark.
 
 ### 6.1 Key findings and trade-offs
 
@@ -302,7 +302,7 @@ Bold performance values indicate the best scores among the five tuned models. Th
 - **Precision and recall:** Random Forest achieves the highest precision among the tuned models (0.6393). Decision Tree has the highest recall (0.8115), which may suit businesses that prioritize missing fewer potential buyers.
 - **ROC curves:** Gradient Boosting has the highest AUC (0.9300), followed by Random Forest (0.9250). ROC-AUC measures ranking ability across thresholds, while F1 evaluates the precision–recall balance at the evaluated classification decision threshold.
 - **Generalization:** Random Forest shows the largest train–CV F1 gap (0.1501), followed by Gradient Boosting (0.0946). The three simpler models have smaller gaps. These results suggest overfitting rather than proving performance on future datasets.
-- **Efficiency:** Decision Tree and Logistic Regression are the quickest final fits. Random Forest has a reasonable reported final-fit time of 4.88 seconds, but is not the fastest model.
+- **Efficiency:** Decision Tree and Logistic Regression are the quickest final fits. Random Forest has a reasonable reported final-fit time of 4.02 seconds, but is not the fastest model.
 
 ### 6.2 Final recommendation — Random Forest
 
@@ -350,10 +350,10 @@ The notebooks were developed in Google Colab. Open them in the order below. Run 
 
 | Notebook | Purpose |
 |---|---|
-| [01 — EDA and preprocessing](notebooks/01_eda_preprocessing.ipynb) | Cleaning, exploration, feature engineering, split, transformations and baseline |
+| [01 — EDA and preprocessing](notebooks/01_eda_preprocessing1.ipynb) | Cleaning, exploration, feature engineering, split, transformations and baseline |
 | [02 — SVM](notebooks/02_nuphea_svm.ipynb) | Model training, kernel comparison, tuning and evaluation |
-| [03 — Logistic Regression](notebooks/03_soujin_logistic_regression.ipynb) | Training, tuning and evaluation |
-| [04 — Gradient Boosting](notebooks/04_SRAY_Lihor_gradient_boosting%20.ipynb) | Training, tuning and evaluation |
+| [03 — Logistic Regression](notebooks/03_soujin_logistic_regression%20.ipynb) | Training, tuning and evaluation |
+| [04 — Gradient Boosting](notebooks/04_SRAY_Lihor_gradient_boosting.ipynb) | Training, tuning and evaluation |
 | [05 — Random Forest](notebooks/05_NEATH_random_forest.ipynb) | Training, tuning, evaluation and feature importance |
 | [06 — Decision Tree](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) | Training, tuning and evaluation |
 | [07 — Model comparison](notebooks/07_model_comparison.ipynb) | Consolidated metrics, charts including combined ROC curves, and model recommendation |
@@ -399,23 +399,16 @@ Machine-learning-project/
 ├── data/
 │   ├── raw/
 │   │   └── online_shoppers_intention.csv
-│   ├── processed/
-│   │   ├── X_train.csv
-│   │   ├── X_test.csv
-│   │   ├── y_train.csv
-│   │   └── y_test.csv
-│   └── reference/
-│       ├── baseline_metrics.csv
-│       ├── nuphea_svm_metrics.csv
-│       ├── soujin_logistic_regression .csv
-│       ├── neath_random_forest.csv
-│       ├── SRAY_Lihor_gradient_boosting .csv
-│       └── SokhadaninHEANG_decision_tree.csv
+│   └── processed/
+│       ├── X_train.csv
+│       ├── X_test.csv
+│       ├── y_train.csv
+│       └── y_test.csv
 ├── notebooks/
-│   ├── 01_eda_preprocessing.ipynb
+│   ├── 01_eda_preprocessing1.ipynb
 │   ├── 02_nuphea_svm.ipynb
-│   ├── 03_soujin_logistic_regression.ipynb
-│   ├── 04_SRAY_Lihor_gradient_boosting .ipynb
+│   ├── 03_soujin_logistic_regression .ipynb
+│   ├── 04_SRAY_Lihor_gradient_boosting.ipynb
 │   ├── 05_NEATH_random_forest.ipynb
 │   ├── 06_SokhadaninHEANG_decision_tree.ipynb
 │   ├── 07_model_comparison.ipynb
@@ -443,15 +436,15 @@ Machine-learning-project/
     └── SokhadaninHEANG_decision_tree.csv
 ```
 
-The `results/` directory contains the shared baseline and all five individual model evaluation CSVs used by Notebook 07. The original CSVs are retained in `data/reference/` for compatibility with the individual notebooks. If evaluation results are regenerated, keep the copies in `results/` synchronized before running Notebook 07. The presentation PDF will be submitted in `slides/`. Placeholder `.gitkeep` files are omitted from the diagram.
+The `results/` directory contains the shared baseline and all five individual model evaluation CSVs used by Notebook 07. It is the authoritative source for the comparison; the previous `data/reference/` directory has been removed. When regenerating evaluation results, update the corresponding CSV in `results/` rather than creating a duplicate file, then rerun Notebook 07 to refresh its tables and charts. The corrected EDA notebook is `01_eda_preprocessing1.ipynb`; the diagram lists active project files and omits obsolete duplicates and `.gitkeep` placeholders. The final presentation PDF will be submitted in `slides/`.
 
 ## 10. Team members and contributions
 
 | Member | GitHub username | Algorithm | Notebook | Shared tasks |
 |---|---|---|---|---|
 | Thong Nuphea | [@nuphea77](https://github.com/nuphea77) | SVM | [02](notebooks/02_nuphea_svm.ipynb) | Group coordinator, baseline and evaluation, model comparison, CartSense development and deployment, repository documentation |
-| Taing Soujin | [@soujin21](https://github.com/soujin21) | Logistic Regression | [03](notebooks/03_soujin_logistic_regression.ipynb) | EDA, baseline and evaluation |
-| Sray Lihor | [@Tora12330](https://github.com/Tora12330) | Gradient Boosting | [04](notebooks/04_SRAY_Lihor_gradient_boosting%20.ipynb) | Data cleaning, feature engineering and preprocessing |
+| Taing Soujin | [@soujin21](https://github.com/soujin21) | Logistic Regression | [03](notebooks/03_soujin_logistic_regression%20.ipynb) | EDA, baseline and evaluation |
+| Sray Lihor | [@Tora12330](https://github.com/Tora12330) | Gradient Boosting | [04](notebooks/04_SRAY_Lihor_gradient_boosting.ipynb) | Data cleaning, feature engineering and preprocessing |
 | Po Chanmonyneath | [@riri-debug](https://github.com/riri-debug) | Random Forest | [05](notebooks/05_NEATH_random_forest.ipynb) | Problem definition and dataset understanding |
 | Heang Sokhadanin | [@Heangsokhadanin](https://github.com/Heangsokhadanin) | Decision Tree | [06](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) | Train-test split and preprocessing |
 
@@ -474,6 +467,8 @@ Feature importance is not causal evidence. In particular, the availability and d
 ## 12. AI tools disclosure
 
 **ChatGPT** assisted with explaining machine learning concepts and Python code, reviewing and troubleshooting model comparison and deployment, drafting and improving the Gradio interface, application testing guidance, and repository documentation. The application-development prompt is documented in Section 8.2 of [`08_gradio_deployment_demo.ipynb`](notebooks/08_gradio_deployment_demo.ipynb).
+
+**Claude (Anthropic)** assisted with drafting and explaining the Random Forest work, as disclosed in the Random Forest notebook. **Gemini (Google Colab)** is also listed in the team presentation; its specific use should be confirmed by the team before final submission.
 
 The reported metrics come from the executed notebooks and evaluation CSV files, not from AI-generated estimates. The team is responsible for checking its code, interpreting results and explaining the submitted work. Any additional AI tools used by individual members should be disclosed with their actual purposes.
 
