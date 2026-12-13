@@ -287,7 +287,7 @@ Random Forest builds many decision trees, each trained on a random sample of the
 
 Notebook: `notebooks/05_NEATH_random_forest.ipynb`
 Results: `data/reference/neath_random_forest.csv`
-Saved model: `models/random_forest.joblib` (individual model); `models/best_model.joblib` (deployment pipeline)
+Saved model: `models/neath_random_forest.joblib` (individual model); `models/best_model.joblib` (deployment pipeline)
 
 **Hyperparameter search**
 
