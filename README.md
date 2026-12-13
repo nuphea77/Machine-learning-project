@@ -62,7 +62,7 @@ Each member is responsible for implementing, tuning, evaluating, and documenting
 |---|---|---|
 | Thong Nuphea | Support Vector Machine (SVM) | Evaluated |
 | Soujin | Logistic Regression | Results to be finalized |
-| Member name to be confirmed | Random Forest | Results to be confirmed |
+| Po Chanmonyneath | Random Forest | Evaluated |
 | Sray Lihor | Gradient Boosting | Results to be confirmed |
 | Heang Sokhadanin | Decision Tree | Results to be finalized |
 
@@ -272,9 +272,76 @@ The cross-validation F1 (0.6713) and test F1 (0.6667) are very close. The train�
 
 The best values are at the edge of the grid (`n_estimators = 300`, `max_depth = 4`, `min_samples_leaf = 5`). With more time, a wider grid could be tested.
 
-### 4.6 Other Machine Learning Models
+### 4.6 Random Forest 
 
-Each member will finalize their algorithm description, selected hyperparameters, evaluation metrics, and saved model. The final group comparison will use the latest verified results from all five members.
+Random Forest builds many decision trees, each trained on a random sample of the training sessions and a random subset of features at every split. The trees vote, and the forest averages their predicted probabilities. It handles non-linear patterns and feature interactions, needs no feature scaling, and gives feature importance.
+
+Notebook: notebooks/02_NEATH_random_forest.ipynb
+Results: results/neath_random_forest.csv
+Saved model: models/neath_random_forest.joblib
+
+**Hyperparameter search**
+
+The model was tuned with `GridSearchCV` using 5-fold stratified cross-validation and F1 scoring. The search tested 48 combinations (240 cross-validation fits). The test set was not used for tuning.
+
+| Hyperparameter | Values searched |
+|---|---|
+| n_estimators | 100, 300 |
+| max_depth | None, 10, 20 |
+| min_samples_split | 2, 10 |
+| min_samples_leaf | 1, 4 |
+| max_features | sqrt, log2 |
+
+**Selected Random Forest model**
+
+| Hyperparameter | Value |
+|---|---|
+| n_estimators | `300` |
+| max_depth | `20` |
+| min_samples_split | `10` |
+| min_samples_leaf | `4` |
+| max_features | `sqrt` |
+| Class weight | `balanced` |
+| CV folds | 5 (stratified, shuffled) |
+| CV random state | 42 |
+| Scoring | `f1` |
+
+**Imbalance handling**
+
+The model uses `class_weight="balanced"`, so mistakes on the rare Purchase class cost more. No oversampling or undersampling is applied.
+
+**Random Forest performance**
+
+| Metric | Score |
+|---|---:|
+| Training F1 | 0.8420 |
+| Cross-validation F1 | 0.6919 |
+| Test accuracy | 0.8935 |
+| Test precision | 0.6393 |
+| Test recall | 0.7330 |
+| Test F1 | 0.6829 |
+| Test ROC-AUC | 0.9250 |
+| Train–test F1 gap | 0.1591 |
+| Training time (final fit only) | 3.79 seconds |
+
+Confusion matrix on the test set (2,441 sessions):
+
+| | Predicted No Purchase | Predicted Purchase |
+|---|---:|---:|
+| Actual No Purchase | 1,901 | 158 |
+| Actual Purchase | 102 | 280 |
+
+**Key findings**
+
+- The tuned Random Forest improved test F1 by 0.1514 (15.14 percentage points) over the shared baseline (0.5315). It found 280 of 382 real buyers (recall 0.7330 vs 0.4084) and had higher ROC-AUC (0.9250 vs 0.8913), but lower precision (0.6393 vs 0.7610).
+- The train F1 (0.8420) is higher than the test F1 (0.6829), so the model overfits to some degree. However, the cross-validation F1 (0.6919) and test F1 (0.6829) differ by only 0.0089, so performance on new data is stable.
+- PageValues is by far the most important feature (0.4310). The next are ExitRates (0.0819), ProductRelated_Duration (0.0676), TotalDuration (0.0584) and ProductRelated (0.0458). The top 5 features hold 68.5% of the total importance. Feature importance shows what the model uses, not what causes a purchase.
+- As with the other models, encoding and scaling were done in the shared preprocessing stage, not inside each cross-validation fold, so the cross-validation estimates carry the same limitation described in Section 3.
+
+**Strengths and limitations**
+
+- Strengths: captures non-linear patterns and interactions, stable across cross-validation and test, and gives feature importance and purchase probabilities.
+- Limitations: harder to explain than Logistic Regression or a single Decision Tree, slower to train and tune, and it overfits more than the simpler models. The best values sit at the edge of the grid (`min_samples_split`, `n_estimators`), so a wider search could be tested.
 
 ## 5. Model Performance Comparison
 
@@ -285,7 +352,7 @@ All models are intended to be evaluated on the same held-out test dataset using 
 | Shared Logistic Regression baseline | 0.8873 | 0.7610 | 0.4084 | 0.5315 | 0.8913 |
 | Tuned RBF SVM (C = 200) | 0.8734 | 0.5723 | 0.7565 | 0.6516 | 0.9031 |
 | Tuned Logistic Regression* | 0.8767 | 0.5815 | 0.7565 | 0.6576 | Pending |
-| Random Forest | Pending | Pending | Pending | Pending | Pending |
+| Random Forest | 0.8935  | 0.6393  | 0.7330  | 0.6829 | 0.9250 |
 | Gradient Boosting | 0.8742 | 0.5696 | 0.8037 | 0.6667 | 0.93 |
 | Decision Tree | 0.8751 | 0.5709 | 0.8115 | 0.6703 | 0.8784 |
 
@@ -312,11 +379,12 @@ Machine-learning-project/
 ├── notebooks/
 │   ├── 01_eda_preprocessing.ipynb
 │   ├── 02_nuphea_svm.ipynb
+│   ├── 05_NEATH_random_forest.ipynb
 │   └── 06_SokhadaninHEANG_decision_tree.ipynb
 │
 ├── models/
 │   ├── nuphea_svm.joblib
-│   ├── best_random_forest_model.joblib
+│   ├── neath_random_forest.joblib
 │   └── soujin_logistic_regression.joblib
 │   └── SokhadaninHEANG_decision_tree.joblib
 ├── app/
@@ -487,13 +555,45 @@ print("Prediction:", "Purchase" if prediction == 1 else "No Purchase")
 For the selected Gradient Boosting model (300 trees, learning rate 0.05, depth 4, balanced sample weights), the expected scores are approximately 0.8742 accuracy, 0.6667 F1, and 0.9300 ROC-AUC.
 
 Joblib stores a trained model for reuse without retraining. The saved Gradient Boosting model expects the same 36 preprocessed features, in the same order, as the training dataset. To predict from raw customer information in a future application, retain and reuse the fitted binary encoder, scaler, and feature-engineering rules. Only load Joblib files from trusted sources.
+
+8.4 For Random Forest:
+
+`notebooks/02_NEATH_random_forest.ipynb`
+
+The Random Forest notebook loads the shared processed train and test data directly from GitHub. Run the notebook from top to bottom to reproduce the baseline comparison, hyperparameter tuning, training, evaluation, feature importance and results file.
+
+**Note:** The Random Forest grid search involves 240 cross-validation fits (48 combinations × 5 folds) and takes several minutes. The final model trains in about 4 seconds.
+
+### Load and test a saved Random Forest without retraining
+
+Run from the repository root after the `random_forest_model.joblib` file is saved and uploaded.
+
+```python
+import joblib
+import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+
+model = joblib.load("models/random_forest_model.joblib")
+
+X_test = pd.read_csv("data/processed/X_test.csv")
+y_test = pd.read_csv("data/processed/y_test.csv")["Revenue"].astype(int)
+
+predictions = model.predict(X_test)
+scores = model.predict_proba(X_test)[:, 1]
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("F1 score:", f1_score(y_test, predictions))
+print("ROC-AUC:", roc_auc_score(y_test, scores))
+```
+
+For the selected Random Forest (300 trees, depth 20, balanced class weight), the expected scores are approximately 0.8935 accuracy, 0.6829 F1, and 0.9250 ROC-AUC. The saved model expects the same 36 preprocessed features, in the same order, as the training dataset.
 ## 9. Team Members and Contributions
 
 | Member | Responsibilities |
 |---|---|
 | Thong Nuphea | Group Leader, SVM Implementation, Hyperparameter Tuning, Model Evaluation |
 | Soujin | Logistic Regression Implementation and Evaluation |
-| Member name to be confirmed | Random Forest Implementation and Evaluation |
+| Po Chanmonyneath | Random Forest Implementation and Evaluation |
 | Sray Lihor | Gradient Boosting Implementation, Data Cleaning, Feature Engineering, Preprocessing |
 | Heang Sokhadanin | Decision Tree Implementation, Train and Test split, preprocessing |
 
