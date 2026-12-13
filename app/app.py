@@ -215,6 +215,15 @@ with gr.Blocks(
                                     components[feature] = gr.Checkbox(
                                         label=label
                                     )
+                                elif feature in ["BounceRates", "ExitRates", "SpecialDay"]:
+
+                                    components[feature] = gr.Slider(
+                                        minimum=0,
+                                        maximum=1,
+                                        step=0.000000001 if feature in ["BounceRates", "ExitRates"] else 0.01,
+                                        value=0,
+                                        label=label
+                                    )
 
                                 else:
 
