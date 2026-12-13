@@ -468,6 +468,7 @@ Install the shared dependencies:
 ```bash
 python -m pip install -r requirements.txt
 ```
+**Development environment:** Python 3.13.18 (Google Colab)
 
 The requirements file lists the main external libraries for EDA, the five individual models, model comparison and CartSense. Python standard-library modules do not require separate installation. The notebooks were designed for Google Colab; some contain Colab-specific download or installation cells that may need adaptation for other notebook environments. Use the recorded dependency versions when loading the saved pipeline.
 
