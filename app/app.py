@@ -81,6 +81,9 @@ css = """
     border: 1px solid #287e7c;
     box-shadow: 0 10px 30px #0f172a22;
 }
+#hero h1, #hero p {
+    color: #ffffff !important;
+}
 #metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin: 8px 0 16px; }
 .metric { padding: 16px; border: 1px solid var(--border-color-primary); border-radius: 14px; background: var(--block-background-fill); }
 .metric small { display: block; opacity: .75; font-size: 12px; }
