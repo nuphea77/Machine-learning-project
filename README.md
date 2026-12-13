@@ -322,8 +322,7 @@ The model uses `class_weight="balanced"`, so mistakes on the rare Purchase class
 | Test F1 | 0.6829 |
 | Test ROC-AUC | 0.9250 |
 | Train–test F1 gap | 0.1591 |
-| Training time (final fit only) | 3.79 seconds |
-
+| Training time (final fit only) | 4.88 seconds |
 Confusion matrix on the test set (2,441 sessions):
 
 | | Predicted No Purchase | Predicted Purchase |
@@ -374,6 +373,7 @@ Machine-learning-project/
 │   ├── processed/
 │   └── reference/
 │       ├── baseline_metrics.csv
+│       ├── neath_random_forest.csv
 │       └── nuphea_svm_metrics.csv
 │
 ├── notebooks/
@@ -562,7 +562,7 @@ Joblib stores a trained model for reuse without retraining. The saved Gradient B
 
 The Random Forest notebook loads the shared processed train and test data directly from GitHub. Run the notebook from top to bottom to reproduce the baseline comparison, hyperparameter tuning, training, evaluation, feature importance and results file.
 
-**Note:** The Random Forest grid search involves 240 cross-validation fits (48 combinations × 5 folds) and takes several minutes. The final model trains in about 4 seconds.
+**Note:** The Random Forest grid search involves 240 cross-validation fits (48 combinations × 5 folds) and takes several minutes. The final model trains in about 5 seconds.
 
 ### Load and test a saved Random Forest without retraining
 
