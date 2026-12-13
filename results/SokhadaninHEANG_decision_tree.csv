@@ -1,0 +1,2 @@
+Model,Best_Parameters,Train_F1,CV_F1,Test_F1,Accuracy,Precision,Recall,ROC_AUC,Training_Time_sec
+Decision Tree,"{'class_weight': 'balanced', 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 1, 'min_samples_split': 2}",0.6616,0.6606,0.6703,0.8751,0.5709,0.8115,0.8784,0.0338
