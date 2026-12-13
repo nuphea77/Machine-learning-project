@@ -104,7 +104,7 @@ labels = {
     "Informational_Duration": "Information Time (seconds)",
     "ProductRelated": "Product Pages Viewed",
     "ProductRelated_Duration": "Product Browsing Time (seconds)",
-    "BounceRates":  (0–1, e.g. 0.04 for 4%)",
+    "BounceRates": "Bounce Rate (0–1, e.g. 0.04 for 4%)",
     "ExitRates": "Exit Rate (0–1, e.g. 0.03 for 3%)",
     "PageValues": "Page Value (0 or above)",
     "SpecialDay": "Special Day Proximity (0–1)",
