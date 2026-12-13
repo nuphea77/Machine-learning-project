@@ -470,6 +470,23 @@ python -m pip install -r requirements.txt
 **Development environment:** Python 3.13.18 (Google Colab)
 
 The requirements file lists the main external libraries for EDA, the five individual models, model comparison and CartSense. Python standard-library modules do not require separate installation. The notebooks were designed for Google Colab; some contain Colab-specific download or installation cells that may need adaptation for other notebook environments. Use the recorded dependency versions when loading the saved pipeline.
+### Local Environment Verification
+
+The CartSense application was successfully tested on Windows
+using Python 3.13 in a virtual environment.
+
+The following were verified:
+
+- Successful installation of the required libraries.
+- Successful loading of the saved Random Forest pipeline.
+- Customer A and Customer B predictions.
+- Manual customer input and prediction.
+- Clear Form functionality.
+- Application execution without Google Colab or model retraining.
+
+The application can be launched using:
+
+    python app/app.py
 
 ## 8. How to Run the Project
 
