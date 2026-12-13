@@ -117,8 +117,73 @@ The initial search evaluated 36 hyperparameter combinations (180 cross-validatio
 The tuned SVM improved test F1 by 0.1201 (12.01 percentage points) over the shared baseline. It achieved higher recall and ROC-AUC, but lower accuracy and precision. This trade-off matters for identifying potential purchasing customers.
 
 The SVM's training and test F1 scores are relatively close, although the cross-validation preprocessing limitation noted above should be considered when interpreting generalization.
+### 4.3 Logistic Regression (Taing Soujin)
 
-### 4.3 Decision Tree
+Logistic Regression is a simple linear classifier. It gives each feature a weight, adds them up, and turns the total into a probability of purchase using the sigmoid function. It is the simplest and most explainable model in our comparison.
+
+Notebook: notebooks/02_soujin_logistic_regression.ipynb
+Results: results/soujin_logistic_regression.csv
+Saved model: models/soujin_logistic_regression.joblib
+
+Hyperparameter search
+
+The model was tuned with GridSearchCV using 5-fold stratified cross-validation and F1 scoring. The search tested 20 combinations (100 cross-validation fits). The test set was not used for tuning.
+
+| Hyperparameter | Values searched |
+|---|---|
+| C | 0.01, 0.1, 1, 10, 100 |
+| Penalty | l1, l2 |
+| Class weight | None, balanced |
+
+Selected model
+
+| Hyperparameter | Value |
+|---|---|
+| C | 0.01 |
+| Penalty | l1 |
+| Class weight | balanced |
+| Solver | liblinear |
+| Max iterations | 1000 |
+| CV folds | 5 (stratified, shuffled) |
+| CV random state | 42 |
+| Scoring | f1 |
+
+Imbalance handling
+
+The model uses class_weight="balanced", so mistakes on the rare Purchase class cost more. No oversampling or undersampling is applied to the shared training data. All five best parameter combinations in the search used balanced class weights.
+
+Logistic Regression performance
+
+| Metric | Baseline (untuned) | Tuned Logistic Regression |
+|---|---:|---:|
+| Train F1 | 0.5033 | 0.6550 |
+| CV F1 | - | 0.6532 |
+| Test F1 | 0.5315 | 0.6576 |
+| Accuracy | 0.8873 | 0.8767 |
+| Precision | 0.7610 | 0.5815 |
+| Recall | 0.4084 | 0.7565 |
+| ROC-AUC | 0.8913 | 0.9010 |
+
+Confusion matrix on the test set (2,441 sessions):
+
+| | Predicted No Purchase | Predicted Purchase |
+|---|---:|---:|
+| Actual No Purchase | 1,851 | 208 |
+| Actual Purchase | 93 | 289 |
+
+Key findings
+
+- Tuning improved test F1 from 0.5315 to 0.6576. The main gain is recall, which rose from 0.41 to 0.76, because balanced class weights make the model look harder for buyers.
+- The cost is lower precision (0.76 to 0.58) and slightly lower accuracy. The model finds about 3 out of 4 real buyers, but about 4 out of 10 predicted buyers do not buy.
+- There is no overfitting: train F1 (0.655), CV F1 (0.653) and test F1 (0.658) are almost the same.
+- The L1 penalty kept 9 of the 36 features. PageValues is the strongest positive feature, and ExitRates is the strongest negative one.
+
+Strengths and limitations
+
+- Strengths: very fast to train, easy to explain to a manager, and gives purchase probabilities.
+- Limitations: it can only learn straight-line relationships, so it may miss feature interactions that tree-based models capture. The Binary Encoding bits are also hard to interpret one by one.
+
+### 4.4 Decision Tree
 
 The Decision Tree model was trained on the shared processed train and test files. Hyperparameter tuning was performed using GridSearchCV with 5-fold Stratified Cross-Validation, and the best setting was chosen by F1-score.
 
@@ -160,7 +225,7 @@ Best hyperparameters:
 | Test F1 Score | 0.6703 |
 | Test ROC-AUC | 0.8784 |
 | Training Time | 0.03 seconds |
-### 4.3 Gradient Boosting
+### 4.5 Gradient Boosting
 
 The search evaluated 32 hyperparameter combinations (160 cross-validation fits) using `GridSearchCV` with 5-fold stratified cross-validation and F1 scoring. Because the Purchase class is rare, balanced sample weights were used when training. The weights were computed inside each fold, and the validation folds were scored without weights.
 
@@ -207,7 +272,7 @@ The cross-validation F1 (0.6713) and test F1 (0.6667) are very close. The trainâ
 
 The best values are at the edge of the grid (`n_estimators = 300`, `max_depth = 4`, `min_samples_leaf = 5`). With more time, a wider grid could be tested.
 
-### 4.3 Other Machine Learning Models
+### 4.6 Other Machine Learning Models
 
 Each member will finalize their algorithm description, selected hyperparameters, evaluation metrics, and saved model. The final group comparison will use the latest verified results from all five members.
 
