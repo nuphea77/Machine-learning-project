@@ -220,6 +220,9 @@ Best hyperparameters:
 | Min Samples Leaf | 1 |
 | Min Samples Split | 2 |
 | Class Weight | balanced |
+| CV folds | 5 (stratified, shuffled) |
+| CV random state | 42 |
+| Scoring | `f1` |
 
 **Decision Tree Performance**
 
