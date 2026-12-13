@@ -418,8 +418,7 @@ Machine-learning-project/
 │   ├── nuphea_svm.joblib
 │   ├── soujin_logistic_regression.joblib
 │   ├── SRAY_Lihor_gradient_boosting_model.joblib
-│   ├── random_forest.joblib
-│   ├── best_random_forest_model.joblib
+│   ├── neath_random_forest.joblib
 │   ├── SokhadaninHEANG_decision_tree.joblib
 │   └── best_model.joblib
 ├── app/
