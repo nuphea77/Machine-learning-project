@@ -1,2 +1,0 @@
-Model,Best Parameters,Training F1,CV F1,Test F1,Accuracy,Precision,Recall,ROC AUC,Training Time (s)
-Gradient Boosting,"{'learning_rate': 0.05, 'max_depth': 4, 'min_samples_leaf': 5, 'n_estimators': 300, 'subsample': 0.8}",0.7659,0.6713,0.6667,0.8742,0.5696,0.8037,0.93,10.9333
