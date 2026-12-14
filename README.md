@@ -168,7 +168,7 @@ The target is imbalanced: approximately 84% of sessions do not end in a purchase
 
 The exploratory analysis examines class distribution, purchase patterns by visitor type and month, and other customer-session relationships. The observed variation in purchase rates suggests that engagement and campaign timing are worth investigating; these historical relationships do not establish causation.
 
-See [`01_eda_preprocessing1.ipynb`](notebooks/01_eda_preprocessing1.ipynb) for the dataset exploration, charts and shared baseline.
+See [`01_eda_preprocessing.ipynb`](notebooks/01_eda_preprocessing.ipynb) for the dataset exploration, charts and shared baseline.
 
 ## 4. Project pipeline and preprocessing
 
@@ -235,7 +235,7 @@ The grid tested 20 combinations (100 CV fits) of regularization strength, penalt
 
 The tuned model increases recall from 0.4084 to 0.7565 and test F1 from 0.5315 to 0.6576. The L1 penalty retains 9 of the 36 features; PageValues is the strongest positive feature and ExitRates the strongest negative feature in the reported coefficient analysis. The reported train, CV and test F1 scores are close.
 
-[Notebook](notebooks/03_soujin_logistic_regression%20.ipynb) · [Results CSV](results/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
+[Notebook](notebooks/03_soujin_logistic_regression.ipynb) · [Results CSV](results/soujin_logistic_regression%20.csv) · [Saved model](models/soujin_logistic_regression.joblib)
 
 ### 5.4 Decision Tree — Heang Sokhadanin
 
@@ -350,9 +350,9 @@ The notebooks were developed in Google Colab. Open them in the order below. Run 
 
 | Notebook | Purpose |
 |---|---|
-| [01 — EDA and preprocessing](notebooks/01_eda_preprocessing1.ipynb) | Cleaning, exploration, feature engineering, split, transformations and baseline |
+| [01 — EDA and preprocessing](notebooks/01_eda_preprocessing.ipynb) | Cleaning, exploration, feature engineering, split, transformations and baseline |
 | [02 — SVM](notebooks/02_nuphea_svm.ipynb) | Model training, kernel comparison, tuning and evaluation |
-| [03 — Logistic Regression](notebooks/03_soujin_logistic_regression%20.ipynb) | Training, tuning and evaluation |
+| [03 — Logistic Regression](notebooks/03_soujin_logistic_regression.ipynb) | Training, tuning and evaluation |
 | [04 — Gradient Boosting](notebooks/04_SRAY_Lihor_gradient_boosting.ipynb) | Training, tuning and evaluation |
 | [05 — Random Forest](notebooks/05_NEATH_random_forest.ipynb) | Training, tuning, evaluation and feature importance |
 | [06 — Decision Tree](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) | Training, tuning and evaluation |
@@ -405,9 +405,9 @@ Machine-learning-project/
 │       ├── y_train.csv
 │       └── y_test.csv
 ├── notebooks/
-│   ├── 01_eda_preprocessing1.ipynb
+│   ├── 01_eda_preprocessing.ipynb
 │   ├── 02_nuphea_svm.ipynb
-│   ├── 03_soujin_logistic_regression .ipynb
+│   ├── 03_soujin_logistic_regression.ipynb
 │   ├── 04_SRAY_Lihor_gradient_boosting.ipynb
 │   ├── 05_NEATH_random_forest.ipynb
 │   ├── 06_SokhadaninHEANG_decision_tree.ipynb
@@ -436,14 +436,14 @@ Machine-learning-project/
     └── SokhadaninHEANG_decision_tree.csv
 ```
 
-The `results/` directory contains the shared baseline and all five individual model evaluation CSVs used by Notebook 07. It is the authoritative source for the comparison; the previous `data/reference/` directory has been removed. When regenerating evaluation results, update the corresponding CSV in `results/` rather than creating a duplicate file, then rerun Notebook 07 to refresh its tables and charts. The corrected EDA notebook is `01_eda_preprocessing1.ipynb`; the diagram lists active project files and omits obsolete duplicates and `.gitkeep` placeholders. The final presentation PDF will be submitted in `slides/`.
+The `results/` directory contains the shared baseline and all five individual model evaluation CSVs used by Notebook 07. It is the authoritative source for the comparison; the previous `data/reference/` directory has been removed. When regenerating evaluation results, update the corresponding CSV in `results/` rather than creating a duplicate file, then rerun Notebook 07 to refresh its tables and charts. The corrected EDA notebook is `01_eda_preprocessing.ipynb`; the diagram lists active project files and omits obsolete duplicates and `.gitkeep` placeholders. The final presentation PDF will be submitted in `slides/`.
 
 ## 10. Team members and contributions
 
 | Member | GitHub username | Algorithm | Notebook | Shared tasks |
 |---|---|---|---|---|
 | Thong Nuphea | [@nuphea77](https://github.com/nuphea77) | SVM | [02](notebooks/02_nuphea_svm.ipynb) | Group coordinator, baseline and evaluation, model comparison, CartSense development and deployment, repository documentation |
-| Taing Soujin | [@soujin21](https://github.com/soujin21) | Logistic Regression | [03](notebooks/03_soujin_logistic_regression%20.ipynb) | EDA, baseline and evaluation |
+| Taing Soujin | [@soujin21](https://github.com/soujin21) | Logistic Regression | [03](notebooks/03_soujin_logistic_regression.ipynb) | EDA, baseline and evaluation |
 | Sray Lihor | [@Tora12330](https://github.com/Tora12330) | Gradient Boosting | [04](notebooks/04_SRAY_Lihor_gradient_boosting.ipynb) | Data cleaning, feature engineering and preprocessing |
 | Po Chanmonyneath | [@riri-debug](https://github.com/riri-debug) | Random Forest | [05](notebooks/05_NEATH_random_forest.ipynb) | Problem definition and dataset understanding |
 | Heang Sokhadanin | [@Heangsokhadanin](https://github.com/Heangsokhadanin) | Decision Tree | [06](notebooks/06_SokhadaninHEANG_decision_tree.ipynb) | Train-test split and preprocessing |
@@ -468,7 +468,7 @@ Feature importance is not causal evidence. In particular, the availability and d
 
 **ChatGPT** assisted with explaining machine learning concepts and Python code, reviewing and troubleshooting model comparison and deployment, drafting and improving the Gradio interface, application testing guidance, and repository documentation. The application-development prompt is documented in Section 8.2 of [`08_gradio_deployment_demo.ipynb`](notebooks/08_gradio_deployment_demo.ipynb).
 
-**Claude (Anthropic)** assisted with drafting and explaining the Random Forest work, as disclosed in the Random Forest notebook. **Gemini (Google Colab)** is also listed in the team presentation; its specific use should be confirmed by the team before final submission.
+**Claude (Anthropic)** assisted with drafting and explaining the Random Forest work, as disclosed in the Random Forest notebook.
 
 **Gemini (Google Colab)** assisted with code suggestions,
 code explanations, and troubleshooting during notebook
