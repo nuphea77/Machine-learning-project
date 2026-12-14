@@ -296,7 +296,7 @@ with gr.Blocks(
 
 if __name__ == "__main__":
     dashboard.launch(
-        share=False,
+        share=True,
         show_error=True,
         **(style if modern else {})
     )
