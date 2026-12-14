@@ -470,6 +470,10 @@ Feature importance is not causal evidence. In particular, the availability and d
 
 **Claude (Anthropic)** assisted with drafting and explaining the Random Forest work, as disclosed in the Random Forest notebook. **Gemini (Google Colab)** is also listed in the team presentation; its specific use should be confirmed by the team before final submission.
 
+**Gemini (Google Colab)** assisted with code suggestions,
+code explanations, and troubleshooting during notebook
+development.
+
 The reported metrics come from the executed notebooks and evaluation CSV files, not from AI-generated estimates. The team is responsible for checking its code, interpreting results and explaining the submitted work. Any additional AI tools used by individual members should be disclosed with their actual purposes.
 
 ## 13. Course information
