@@ -2,11 +2,11 @@
 
 **Fundamentals of Machine Learning · Group 3 · Cambodia Academy of Digital Technology (CADT)**
 
-An end-to-end machine learning project comparing five supervised classification algorithms to predict whether an online shopping session will result in a purchase. The recommended model, **Random Forest**, is deployed in an interactive Gradio application called **CartSense**.
+An end-to-end machine learning project comparing five supervised classification algorithms to predict whether an online shopping session will result in a purchase. The recommended model, **Random Forest**, is selected based on the highest Test F1-score (0.6829) and deployed in an interactive Gradio application called **CartSense**.
 
-| Recommended model | Cross-validation F1 | Test F1 | Test accuracy | Test ROC-AUC |
+| Recommended model | Test F1 (primary) | Cross-validation F1 | Test accuracy | Test ROC-AUC |
 |---|---:|---:|---:|---:|
-| Random Forest | **0.6919** | **0.6829** | **89.35%** | **0.9250** |
+| Random Forest | **0.6829** | **0.6919** | **89.35%** | **0.9250** |
 
 ## Contents
 
@@ -35,7 +35,7 @@ Our objectives are to:
 - Explore and prepare one shared customer-session dataset.
 - Train and tune five different classification algorithms against an untuned Logistic Regression baseline.
 - Compare their performance, generalization, interpretability and training efficiency.
-- Recommend the most suitable model using cross-validation F1 as the primary selection metric.
+- Recommend the most suitable model using Test F1-score as the primary selection metric.
 - Demonstrate the selected model through a web application that makes predictions without retraining.
 
 CartSense is a decision-support prototype, not an automated marketing or live customer-tracking system.
@@ -181,7 +181,7 @@ See [`01_eda_preprocessing.ipynb`](notebooks/01_eda_preprocessing.ipynb) for the
 | 5. Train-test split | Stratified 80/20 split, `random_state=42` | scikit-learn |
 | 6. Preprocessing | Standardize numeric features and binary-encode categorical features | StandardScaler, BinaryEncoder |
 | 7. Training and tuning | Train the baseline and five algorithms; tune with cross-validation | scikit-learn, GridSearchCV |
-| 8. Evaluation | Compare F1, accuracy, precision, recall, ROC-AUC and training time | scikit-learn, Matplotlib, Seaborn |
+| 8. Evaluation | Rank the final models by Test F1; compare accuracy, precision, recall, ROC-AUC and training time | scikit-learn, Matplotlib, Seaborn |
 | 9. Deployment | Save the selected fitted pipeline and build CartSense | Joblib, Gradio |
 
 Google Colab was used for notebook development, GitHub for collaboration and version control, and ChatGPT for assistance as described in Section 12.
@@ -199,6 +199,8 @@ Google Colab was used for notebook development, GitHub for collaboration and ver
 ## 5. Machine learning models
 
 The five tuned algorithms use 5-fold stratified cross-validation with shuffling, `random_state=42`, and F1 scoring. The positive class is Purchase. Balanced class weights are used for SVM, Logistic Regression, Decision Tree and Random Forest; Gradient Boosting uses balanced sample weights.
+
+Cross-validation F1 is used for hyperparameter tuning within each model and for analyzing generalization. Test F1 is the primary metric for comparing the five final tuned models and selecting the model for deployment.
 
 ### 5.1 Shared baseline — Logistic Regression
 
@@ -277,28 +279,28 @@ The grid tested 48 combinations (240 CV fits) across tree count, depth, split si
 | `class_weight` | `balanced` |
 | `random_state` | 42 |
 
-Random Forest achieves the highest observed CV F1, test F1 and accuracy. Its relatively high training F1 also reveals a generalization gap that should be acknowledged.
+Random Forest achieves the highest observed test F1 (the final selection criterion), as well as the highest CV F1 and test accuracy. Its relatively high training F1 also reveals a generalization gap that should be acknowledged.
 
 [Notebook](notebooks/05_NEATH_random_forest.ipynb) · [Results CSV](results/neath_random_forest.csv) · [Saved model](models/neath_random_forest.joblib)
 
 ## 6. Results and model selection
 
-The following results are loaded from the six evaluation CSV files in the [`results/`](results/) directory (the shared baseline and all five tuned models). All models are compared on the same held-out test dataset. See [`07_model_comparison.ipynb`](notebooks/07_model_comparison.ipynb) for the consolidated table, F1 comparison, accuracy/precision/recall heatmap, combined ROC curves, AUC comparison, generalization-gap analysis and final-fit timing comparison.
+The following results are loaded from the six evaluation CSV files in the [`results/`](results/) directory (the shared baseline and all five tuned models). All models are compared on the same 20% test split, which was not used for training or hyperparameter tuning. The final models are ranked by Test F1, following the lecturer's feedback. See [`07_model_comparison.ipynb`](notebooks/07_model_comparison.ipynb) for the consolidated table, F1 comparison, accuracy/precision/recall heatmap, combined ROC curves, AUC comparison, generalization-gap analysis and final-fit timing comparison.
 
 | Model | Train F1 | CV F1 | Test F1 | Accuracy | Precision | Recall | ROC-AUC | Final fit (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Logistic Regression baseline | 0.5033 | — | 0.5315 | 0.8873 | 0.7610 | 0.4084 | 0.8913 | — |
-| SVM (RBF) | 0.6745 | 0.6618 | 0.6516 | 0.8734 | 0.5723 | 0.7565 | 0.9031 | 5.6949 |
-| Logistic Regression (tuned) | 0.6550 | 0.6532 | 0.6576 | 0.8767 | 0.5815 | 0.7565 | 0.9010 | 0.0450 |
-| Decision Tree | 0.6616 | 0.6606 | 0.6703 | 0.8751 | 0.5709 | **0.8115** | 0.8784 | 0.0338 |
 | **Random Forest** | 0.8420 | **0.6919** | **0.6829** | **0.8935** | **0.6393** | 0.7330 | 0.9250 | 4.0161 |
+| Decision Tree | 0.6616 | 0.6606 | 0.6703 | 0.8751 | 0.5709 | **0.8115** | 0.8784 | 0.0338 |
 | Gradient Boosting | 0.7659 | 0.6713 | 0.6667 | 0.8742 | 0.5696 | 0.8037 | **0.9300** | 10.9333 |
+| Logistic Regression (tuned) | 0.6550 | 0.6532 | 0.6576 | 0.8767 | 0.5815 | 0.7565 | 0.9010 | 0.0450 |
+| SVM (RBF) | 0.6745 | 0.6618 | 0.6516 | 0.8734 | 0.5723 | 0.7565 | 0.9031 | 5.6949 |
+| Logistic Regression baseline | 0.5033 | — | 0.5315 | 0.8873 | 0.7610 | 0.4084 | 0.8913 | — |
 
 Bold performance values indicate the best scores among the five tuned models. The baseline has the highest precision overall, but low recall. A dash represents an unrecorded metric, not zero. Training times measure the final `.fit()` only, excluding hyperparameter search; individual runtime environments may differ. The table uses the measurements recorded in the current results CSVs, not necessarily the time from a later notebook rerun. For example, a later SVM run recorded 5.8534 seconds while its archived CSV records 5.6949 seconds; predictive metrics are unchanged. These timings are indicative and not a controlled benchmark.
 
 ### 6.1 Key findings and trade-offs
 
-- **F1:** All tuned models improve upon the baseline test F1. Random Forest has the highest mean CV F1 (0.6919) and highest test F1 (0.6829).
+- **F1 (primary metric):** All tuned models improve upon the baseline test F1. Random Forest has the highest Test F1 (0.6829), followed by Decision Tree (0.6703) and Gradient Boosting (0.6667). Random Forest also has the highest mean CV F1 (0.6919).
 - **Precision and recall:** Random Forest achieves the highest precision among the tuned models (0.6393). Decision Tree has the highest recall (0.8115), which may suit businesses that prioritize missing fewer potential buyers.
 - **ROC curves:** Gradient Boosting has the highest AUC (0.9300), followed by Random Forest (0.9250). ROC-AUC measures ranking ability across thresholds, while F1 evaluates the precision–recall balance at the evaluated classification decision threshold.
 - **Generalization:** Random Forest shows the largest train–CV F1 gap (0.1501), followed by Gradient Boosting (0.0946). The three simpler models have smaller gaps. These results suggest overfitting rather than proving performance on future datasets.
@@ -306,7 +308,7 @@ Bold performance values indicate the best scores among the five tuned models. Th
 
 ### 6.2 Final recommendation — Random Forest
 
-Random Forest is selected for CartSense because it achieves the highest **cross-validation F1**, our primary selection metric. Its test F1 improves by 0.1514 (15.14 percentage points) over the baseline, with test accuracy of 89.35%.
+Random Forest is selected for CartSense because it achieves the highest **Test F1-score (0.6829)** among the five tuned models, our primary selection metric. Its test F1 improves by 0.1514 (15.14 percentage points) over the baseline, with test accuracy of 89.35%.
 
 Its confusion matrix on 2,441 test sessions is:
 
@@ -317,7 +319,7 @@ Its confusion matrix on 2,441 test sessions is:
 
 The model identifies 280 of 382 actual purchase sessions and misses 102. It produces 158 false purchase predictions. This is a useful observed trade-off, not a guarantee of future business outcomes.
 
-Although Gradient Boosting has a slightly higher ROC-AUC and Decision Tree has higher recall, neither has a higher CV F1. The Random Forest selection follows the agreed F1 criterion, while the held-out test scores provide a separate evaluation. Its larger generalization gap is an important limitation.
+Although Gradient Boosting has a slightly higher ROC-AUC and Decision Tree has higher recall, neither has a higher Test F1. Random Forest provides the best observed precision–recall balance on the shared test split. Its larger generalization gap remains an important limitation. Since this test split is now used to select the winning model, a separate independent dataset is needed for an unbiased final evaluation of the selected model.
 
 ### 6.3 Feature importance and interpretability
 
@@ -457,6 +459,7 @@ Each member is responsible for implementing, tuning, evaluating and documenting 
 | Imbalanced purchase classes | Compare additional class-imbalance methods using training-only validation and evaluate precision–recall trade-offs |
 | Random Forest overfitting | Explore stronger regularization, including shallower trees or larger leaf sizes |
 | Preprocessing fitted before cross-validation | Fit preprocessing independently within each training fold using a complete pipeline |
+| Test split used for final model selection | Evaluate the selected model on a new independent test dataset; continue tuning hyperparameters using training-only cross-validation |
 | One historical e-commerce dataset | Collect newer, more diverse data and evaluate on independent stores or later time periods |
 | Manual input and no live website connection | Integrate consent-aware session analytics and ensure every feature is available at prediction time |
 | Unverified probability calibration | Assess and, if necessary, calibrate predicted probabilities with separate validation data |
@@ -487,4 +490,4 @@ The reported metrics come from the executed notebooks and evaluation CSV files, 
 | Project | Online Customer Purchase Prediction |
 | Demo | CartSense — Random Forest with Gradio |
 
-**Conclusion:** Random Forest offers the strongest observed precision–recall balance according to the team's primary metric, cross-validation F1. CartSense demonstrates how a trained model and its fitted preprocessing can be reused for customer-session predictions without retraining, while the documented limitations define the next steps for a more rigorous, real-world deployment.
+**Conclusion:** Random Forest offers the strongest observed precision–recall balance on the shared test split, achieving the highest Test F1-score (0.6829), the team's primary metric for final model selection. CartSense demonstrates how a trained model and its fitted preprocessing can be reused for customer-session predictions without retraining, while the documented limitations define the next steps for a more rigorous, real-world deployment.
